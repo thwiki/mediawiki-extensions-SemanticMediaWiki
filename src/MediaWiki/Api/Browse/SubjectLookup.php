@@ -127,6 +127,12 @@ class SubjectLookup extends Lookup {
 		);
 		$semanticDataSerializer = $applicationFactory->newSerializerFactory()->newSemanticDataSerializer();
 
-		return $semanticDataSerializer->serialize( $semanticData, true );
+		// [THBWiki:F-34] smwbrowse 支持 includeInverse=false 关闭反向属性
+		$includeInverse = $params['includeInverse'] ?? true;
+		if ( is_string( $includeInverse ) ) {
+			$includeInverse = filter_var( $includeInverse, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE ) ?? true;
+		}
+
+		return $semanticDataSerializer->serialize( $semanticData, (bool)$includeInverse );
 	}
 }
