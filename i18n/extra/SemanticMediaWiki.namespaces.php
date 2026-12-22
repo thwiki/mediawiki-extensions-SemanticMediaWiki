@@ -189,6 +189,20 @@ $namespaceNames['uk'] = [
 ];
 
 /** Chinese (China) (中文（中国大陆）) */
+/**
+ * Chinese (中文)
+ * [THBWiki:F-35] 恢复 zh 站点语言命名空间翻译（上游 7.5 删除 i18n/extra/zh.json 后，
+ * zh 回退链为 zh -> zh-hans -> en，链上无 zh-cn 条目，导致 SMW 命名空间显示英文）
+ */
+$namespaceNames['zh'] = [
+	SMW_NS_PROPERTY => '属性',
+	SMW_NS_PROPERTY_TALK => '属性讨论',
+	SMW_NS_CONCEPT => '概念',
+	SMW_NS_CONCEPT_TALK => '概念讨论',
+	SMW_NS_SCHEMA => 'SMW/模式',
+	SMW_NS_SCHEMA_TALK => 'SMW/模式讨论',
+];
+
 $namespaceNames['zh-cn'] = [
 	SMW_NS_PROPERTY => '属性',
 	SMW_NS_PROPERTY_TALK => '属性讨论',
